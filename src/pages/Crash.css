@@ -1,0 +1,356 @@
+.crash-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: calc(100vh - 80px);
+}
+
+.crash-game-container {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 900px;
+  width: 100%;
+}
+
+.game-canvas-wrapper {
+  position: relative;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.game-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.multiplier-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.countdown {
+  font-size: 120px;
+  font-weight: 700;
+  color: #3B82F6;
+  line-height: 1;
+  animation: pulse 1s ease-in-out;
+}
+
+.countdown-text {
+  font-size: 20px;
+  color: #94a3b8;
+  margin-top: 10px;
+}
+
+.multiplier {
+  font-size: 80px;
+  font-weight: 700;
+  color: #3B82F6;
+  line-height: 1;
+  animation: scaleUp 0.1s ease-out;
+}
+
+.multiplier.crashed {
+  color: #ec4899;
+  animation: crash 0.3s ease-out;
+}
+
+.multiplier.completed {
+  color: #10b981;
+  animation: success 0.3s ease-out;
+}
+
+.ready-text {
+  font-size: 24px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.result-text {
+  font-size: 18px;
+  color: #cbd5e1;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.result-text.win-text {
+  color: #10b981;
+  font-size: 20px;
+}
+
+.result-text.crash-text {
+  color: #ef4444;
+  font-size: 20px;
+}
+
+.winnings-display {
+  text-align: center;
+  margin: 16px 0;
+  padding: 12px 24px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 2px solid #10b981;
+  border-radius: 8px;
+}
+
+.winnings-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.player-result {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.player-result.won {
+  color: #34d399;
+}
+
+.player-result.lost {
+  color: #f87171;
+}
+
+.btn-play-again {
+  margin-top: 20px;
+  padding: 16px 48px;
+  background: #3B82F6;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-play-again:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(59, 130, 246, 0.5);
+}
+
+@keyframes success {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); color: #10b981; }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.95); }
+  to { transform: scale(1); }
+}
+
+@keyframes crash {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); color: #dc2626; }
+  100% { transform: scale(1); }
+}
+
+.game-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.control-group label {
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.control-group input {
+  padding: 12px 16px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+}
+
+.control-group input:focus {
+  outline: none;
+  border-color: #3B82F6;
+}
+
+.control-group input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-group .helper-text {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.btn-use-points,
+.btn-cashout {
+  grid-column: 1 / -1;
+  padding: 16px;
+  background: #3B82F6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-use-points:hover:not(:disabled),
+.btn-cashout:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-use-points:disabled,
+.btn-cashout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-cashout {
+  background: #10b981;
+}
+
+.btn-cashout:hover:not(:disabled) {
+  background: #059669;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.game-status-messages {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.status-positive,
+.status-error,
+.status-muted {
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.status-positive {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #bbf7d0;
+}
+
+.status-error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+}
+
+.status-muted {
+  background: rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+.players-panel {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 16px;
+  padding: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.players-header {
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  background: #3B82F6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.players-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.player-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.player-name {
+  color: white;
+  font-weight: 500;
+  grid-column: 1;
+}
+
+.player-multiplier {
+  color: #3B82F6;
+  font-weight: 600;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.player-multiplier.crashed {
+  color: #ef4444;
+}
+
+.player-points {
+  color: #94a3b8;
+  font-size: 13px;
+  grid-column: 1;
+}
+
+.player-profit {
+  font-size: 13px;
+  font-weight: 500;
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.player-profit.positive {
+  color: #10b981;
+}
+
+.player-profit.negative {
+  color: #ef4444;
+}
